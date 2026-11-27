@@ -66,9 +66,44 @@ int floodFill(
             visitados[nx][ny] = 1;
             anterior[nx][ny] = atual;
 
-            fila[fimFila++] = (Posicao){nx, ny};
+            fila[fimFila++] = (Ponto){nx, ny};
         }
     }
+
+    free(fila);
+
+    if(!encontrou){
+        *caminho = NULL;
+        *tamanhoCaminho = 0;
+    }else{
+        *caminho = malloc(capacidade * sizeof(Ponto));
+
+        Ponto atual = saida;
+        int tamanho = 0;
+
+        while(atual.x != inicio.x || atual.y != inicio.y){
+            (*caminho)[tamanho++] = atual;
+            atual = anterior[atual.x][atual.y];
+        }
+
+        (*caminho)[tamanho++] = inicio;
+
+        for(int i = 0; i < tamanho / 2; i++){
+            Ponto temp = (*caminho)[i];
+            (*caminho)[i] = (*caminho)[tamanho - 1 - i];
+            (*caminho)[tamanho - 1 - i] = temp;
+        }
+
+        *tamanhoCaminho = tamanho;
+    }
+
+    for(int i = 0; i < linhas; i++){
+        free(visitados[i]);
+        free(anterior[i]);
+    }
+
+    free(visitados);
+    free(anterior);
 
     return encontrou;
 }
