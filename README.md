@@ -95,4 +95,10 @@ make
 make clean
 ```
 
+## Screeshots
+
+*   <img src="https://github.com/user-attachments/assets/f59d0f4a-3083-49cb-8621-6ef0be49d4c0" width="500">
+*   <img src="https://github.com/user-attachments/assets/3e735d62-42be-451c-a9c7-d820908ab430" width="500">
+*   <img src="https://github.com/user-attachments/assets/0bea88e1-e320-482e-847b-8e2a811c9f96" width="500">
+
 
